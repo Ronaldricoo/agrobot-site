@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scout · Agrobot 9168</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2f8;--ink:#1e1226;--mute:#6a5d75;--line:#dad0e2;--brand:#6b0082;--soy:#f0b429;--panel:#eae1f0;--onsoy:#1e1226;--red:#b3261e;--blue:#1f4fa3;
+  --display:'League Gothic','Arial Narrow',Impact,sans-serif;--body:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;--red:#ff8a80;--blue:#8ab4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;--red:#ff8a80;--blue:#8ab4ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--soy);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+nav b{font:400 26px/1 var(--display);letter-spacing:.04em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{border-bottom:3px solid var(--soy)}
+h1{font:400 clamp(48px,8vw,88px)/.95 var(--display);margin:48px 0 8px}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 28px}
+form{display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:end;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:0}
+button{padding:12px 24px;font:600 16px var(--body);background:var(--soy);color:var(--onsoy);border:2px solid var(--soy);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.keyrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-bottom:8px}
+.hint{font-size:14px;color:var(--mute);margin:0 0 32px}
+.msg{padding:14px 18px;border:1px solid var(--line);background:var(--panel);margin:16px 0}
+.msg.err{border-color:var(--red)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px;margin-top:24px}
+.head h2{font:400 clamp(40px,6vw,64px)/1 var(--display);margin:0}
+.head p{margin:4px 0 0;color:var(--mute)}
+.head .sel{min-width:160px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);margin:28px 0}
+.cards div{padding:18px;border-right:1px solid var(--line)}
+.cards div:last-child{border-right:0}
+.cards strong{display:block;font:400 44px/1 var(--display);color:var(--brand)}
+.cards span{font-size:13px;color:var(--mute)}
+.event{border-top:1px solid var(--line);padding:36px 0}
+.event h3{font:400 38px/1.05 var(--display);margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{border:1px solid var(--line);padding:4px 12px;font-size:14px}
+.chip.soy{background:var(--soy);color:var(--onsoy);border-color:var(--soy);font-weight:600}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.r{color:var(--red)}td.b{color:var(--blue)}
+td b{background:var(--soy);color:var(--onsoy);padding:0 4px}
+.w{color:var(--brand);font-weight:600}.l{color:var(--red);font-weight:600}
+.legend{font-size:13px;color:var(--mute);margin:14px 0 4px}
+svg text{fill:var(--mute);font:11px var(--body)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px;margin-top:40px}
+@media (max-width:640px){form{grid-template-columns:1fr 1fr}form button{grid-column:1/-1}.cards div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>AGROBOT 9168</b>
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#temporadas">Temporadas</a></li>
+      <li><a href="index.html#robo">Robô</a></li>
+      <li><a href="scout.html" aria-current="page">Scout</a></li>
+      <li><a href="index.html#first">FIRST</a></li>
+      <li><a href="index.html#apoio">Apoio</a></li>
+    </ul>
+  </nav>
+
+  <h1>Scout</h1>
+  <p class="lead">Consulte qualquer equipe em qualquer temporada: ranking, OPR, prêmios e todas as partidas, com dados do The Blue Alliance.</p>
+
+  <form id="f">
+    <div><label for="team">Equipe</label><input id="team" inputmode="numeric" pattern="[0-9]*" value="9168" required></div>
+    <div><label for="year">Temporada</label><select id="year" aria-label="Temporada"><option value="">Ano mais recente</option></select></div>
+    <button id="go" type="submit">Buscar</button>
+  </form>
+  <div class="keyrow">
+    <div><label for="key">Chave de API do The Blue Alliance (somente leitura)</label><input id="key" type="password" autocomplete="off" placeholder="Cole sua chave aqui"></div>
+    <button type="button" id="savekey">Salvar chave</button>
+  </div>
+  <p class="hint">Gere a chave gratuita na página <a href="https://www.thebluealliance.com/account" rel="noopener">Account do TBA</a>, em Read API Keys. Ela fica salva só neste navegador.</p>
+
+  <div id="out" aria-live="polite"></div>
+  <footer>Dados: <a href="https://www.thebluealliance.com" rel="noopener">The Blue Alliance</a> · API v3</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=k=>k.replace('frc','');
+const ORDER={qm:0,ef:1,qf:2,sf:3,f:4};
+let KEY='';
+try{KEY=localStorage.getItem('tbakey')||''}catch(e){}
+$('key').value=KEY;
+
+const ERR={
+  key:'Chave de API ausente ou inválida. Cole uma chave de leitura do TBA e tente de novo.',
+  404:'Equipe ou temporada não encontrada no The Blue Alliance.',
+  net:'Não foi possível acessar o The Blue Alliance. Se esta página estiver aberta dentro do claude.ai, o navegador bloqueia a consulta: hospede o arquivo no seu próprio site (GitHub Pages, Netlify) ou abra-o do seu computador.'
+};
+function show(html,err){$('out').innerHTML='<div class="msg'+(err?' err':'')+'">'+html+'</div>'}
+
+async function api(p){
+  let r;
+  try{r=await fetch('https://www.thebluealliance.com/api/v3'+p,{headers:{'X-TBA-Auth-Key':KEY}})}
+  catch(e){throw new Error('net')}
+  if(r.status===401||r.status===403)throw new Error('key');
+  if(r.status===404)throw new Error('404');
+  if(!r.ok)throw new Error('Erro '+r.status+' ao consultar o TBA.');
+  return r.json();
+}
+const fail=e=>show(esc(ERR[e.message]||e.message),true);
+
+$('savekey').onclick=()=>{
+  KEY=$('key').value.trim();
+  try{localStorage.setItem('tbakey',KEY)}catch(e){}
+  show('Chave salva neste navegador.');
+};
+
+let TEAM=null;
+$('f').onsubmit=async ev=>{
+  ev.preventDefault();
+  const t=$('team').value.replace(/\D/g,'');
+  KEY=$('key').value.trim();
+  if(!KEY){fail(new Error('key'));return}
+  try{localStorage.setItem('tbakey',KEY)}catch(e){}
+  $('go').disabled=true;show('Buscando dados da equipe '+esc(t)+'…');
+  try{
+    const [info,years]=await Promise.all([api('/team/frc'+t+'/simple'),api('/team/frc'+t+'/years_participated')]);
+    years.sort((a,b)=>b-a);
+    const want=$('year').value;
+    $('year').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');
+    if(want&&years.includes(+want))$('year').value=want;
+    TEAM={t,info,years};
+    await loadYear();
+  }catch(e){fail(e)}
+  $('go').disabled=false;
+};
+$('year').onchange=async()=>{if(!TEAM)return;try{await loadYear()}catch(e){fail(e)}};
+
+const lvl=m=>m.comp_level==='qm'?'Q'+m.match_number:m.comp_level==='f'?'F'+m.match_number:m.comp_level.toUpperCase()+m.set_number+'-'+m.match_number;
+const sortM=(a,b)=>(ORDER[a.comp_level]-ORDER[b.comp_level])||(a.set_number-b.set_number)||(a.match_number-b.match_number);
+
+async function loadYear(){
+  const {t,info,years}=TEAM,y=$('year').value,tk='frc'+t;
+  show('Carregando temporada '+esc(y)+'…');
+  const [events,sts,awards,matches]=await Promise.all([
+    api('/team/'+tk+'/events/'+y+'/simple'),
+    api('/team/'+tk+'/events/'+y+'/statuses'),
+    api('/team/'+tk+'/awards/'+y),
+    api('/team/'+tk+'/matches/'+y+'/simple')
+  ]);
+  events.sort((a,b)=>(a.start_date||'').localeCompare(b.start_date||''));
+  const oprs=await Promise.all(events.map(e=>api('/event/'+e.key+'/oprs').catch(()=>null)));
+
+  const played=matches.filter(m=>m.alliances.red.score>=0&&m.alliances.blue.score>=0);
+  const calc=m=>{
+    const c=m.alliances.red.team_keys.includes(tk)?'red':'blue',o=c==='red'?'blue':'red';
+    const s=m.alliances[c].score,p=m.alliances[o].score;
+    return {c,s,p,res:m.winning_alliance===''?'T':(m.winning_alliance===c?'W':'L')};
+  };
+  let W=0,L=0,T=0,ss=0,ps=0;
+  played.forEach(m=>{const r=calc(m);r.res==='W'?W++:r.res==='L'?L++:T++;ss+=r.s;ps+=r.p});
+  const N=played.length||1;
+
+  let h='<div class="head"><div><h2>'+esc(t+' '+(info.nickname||''))+'</h2><p>'+esc([info.city,info.state_prov,info.country].filter(Boolean).join(', '))+' · Estreia em '+esc(info.rookie_year||'?')+' · '+years.length+' temporadas</p></div><div class="sel"><label for="year2">Temporada</label><select id="year2" aria-label="Trocar temporada">'+years.map(x=>'<option'+(x==y?' selected':'')+'>'+x+'</option>').join('')+'</select></div></div>';
+  h+='<div class="cards"><div><strong>'+played.length+'</strong><span>Partidas jogadas</span></div><div><strong>'+W+'-'+L+'-'+T+'</strong><span>Vitórias, derrotas, empates</span></div><div><strong>'+Math.round(W/N*100)+'%</strong><span>Aproveitamento</span></div><div><strong>'+(ss/N).toFixed(1)+'</strong><span>Pontos médios da aliança</span></div><div><strong>'+((ss-ps)/N).toFixed(1)+'</strong><span>Margem média</span></div></div>';
+  if(!events.length)h+='<div class="msg">Nenhum evento registrado para esta equipe em '+esc(y)+'.</div>';
+
+  events.forEach((e,i)=>{
+    const st=sts&&sts[e.key],q=st&&st.qual,rk=q&&q.ranking;
+    const op=oprs[i]&&oprs[i].oprs&&oprs[i].oprs[tk],dp=oprs[i]&&oprs[i].dprs&&oprs[i].dprs[tk],cc=oprs[i]&&oprs[i].ccwms&&oprs[i].ccwms[tk];
+    const aw=awards.filter(a=>a.event_key===e.key);
+    const em=matches.filter(m=>m.event_key===e.key).sort(sortM);
+    h+='<section class="event"><h3>'+esc(e.name)+'</h3><p class="meta">'+esc(e.start_date||'')+' a '+esc(e.end_date||'')+' · '+esc([e.city,e.country].filter(Boolean).join(', '))+' · '+esc(e.event_type_string||'')+'</p>';
+    h+='<div class="stats">';
+    if(rk)h+='<span class="chip soy">Rank '+esc(rk.rank)+' de '+esc(q.num_teams)+'</span><span class="chip">Quals '+esc(rk.record.wins+'-'+rk.record.losses+'-'+rk.record.ties)+'</span>';
+    if(op!=null)h+='<span class="chip">OPR '+op.toFixed(1)+'</span>';
+    if(dp!=null)h+='<span class="chip">DPR '+dp.toFixed(1)+'</span>';
+    if(cc!=null)h+='<span class="chip">CCWM '+cc.toFixed(1)+'</span>';
+    aw.forEach(a=>{h+='<span class="chip soy">'+esc(a.name)+'</span>'});
+    h+='</div>';
+    if(st&&st.overall_status_str)h+='<p class="meta">'+esc(st.overall_status_str.replace(/<[^>]+>/g,''))+'</p>';
+    if(em.length){
+      h+='<div class="scroll"><table><thead><tr><th>Partida</th><th>Vermelha</th><th>Azul</th><th>Placar</th><th>Resultado</th></tr></thead><tbody>';
+      em.forEach(m=>{
+        const ok=m.alliances.red.score>=0,r=ok?calc(m):null;
+        const cell=(c,cl)=>'<td class="'+cl+'">'+m.alliances[c].team_keys.map(k=>k===tk?'<b>'+n(k)+'</b>':n(k)).join(' · ')+'</td>';
+        h+='<tr><td>'+esc(lvl(m))+'</td>'+cell('red','r')+cell('blue','b')+'<td>'+(ok?m.alliances.red.score+' × '+m.alliances.blue.score:'a jogar')+'</td><td class="'+(r?r.res.toLowerCase():'')+'">'+(r?(r.res==='W'?'Vitória':r.res==='L'?'Derrota':'Empate'):'')+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+      const pl=em.filter(m=>m.alliances.red.score>=0);
+      if(pl.length){
+        const W2=26,H=130,top=10,mx=Math.max(...pl.map(m=>{const r=calc(m);return Math.max(r.s,r.p)}),1);
+        let svg='<svg role="img" aria-label="Pontos da aliança da equipe e do adversário em cada partida" width="'+(pl.length*W2+30)+'" height="'+(H+24)+'" viewBox="0 0 '+(pl.length*W2+30)+' '+(H+24)+'">';
+        pl.forEach((m,j)=>{
+          const r=calc(m),x=26+j*W2,h1=r.s/mx*(H-top),h2=r.p/mx*(H-top);
+          svg+='<rect x="'+x+'" y="'+(H-h1)+'" width="10" height="'+h1+'" fill="var(--brand)"><title>'+esc(lvl(m)+': '+r.s+' × '+r.p)+'</title></rect><rect x="'+(x+11)+'" y="'+(H-h2)+'" width="10" height="'+h2+'" fill="var(--mute)" opacity=".55"><title>'+esc(lvl(m)+': '+r.s+' × '+r.p)+'</title></rect><text x="'+(x+10)+'" y="'+(H+14)+'" text-anchor="middle">'+esc(lvl(m))+'</text>';
+        });
+        svg+='<text x="0" y="12">'+mx+'</text></svg>';
+        h+='<p class="legend">Verde: aliança da equipe · Cinza: adversária</p><div class="scroll">'+svg+'</div>';
+      }
+    }
+    h+='</section>';
+  });
+  $('out').innerHTML=h;
+  $('year2').onchange=()=>{$('year').value=$('year2').value;loadYear().catch(fail)};
+}
+
+// Permite links como scout.html?team=1538&year=2026
+const q=new URLSearchParams(location.search);
+if(q.get('team'))$('team').value=q.get('team').replace(/\D/g,'');
+if(q.get('year')){$('year').innerHTML='<option>'+esc(q.get('year').replace(/\D/g,''))+'</option>'}
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agrobot 9168 · FIRST Robotics Competition · Rondonópolis, MT</title>
+<meta name="description" content="Agrobot, equipe 9168 da FIRST Robotics Competition, de Rondonópolis (MT). Campeã do Brazil Regional 2023.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2f8;--ink:#1e1226;--mute:#6a5d75;--line:#dad0e2;--brand:#6b0082;--soy:#f0b429;--panel:#eae1f0;--onsoy:#1e1226;
+  --display:'League Gothic','Arial Narrow',Impact,sans-serif;--body:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--soy);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+nav b{font:400 26px/1 var(--display);letter-spacing:.04em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.num{font:400 clamp(150px,30vw,340px)/.8 var(--display);color:var(--brand);margin:0;letter-spacing:-.01em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.num{animation:none}html{scroll-behavior:auto}}
+.hero h1{font:400 clamp(44px,7vw,84px)/.95 var(--display);margin:24px 0 16px;letter-spacing:.01em}
+.hero p{max-width:46ch;color:var(--mute);margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--soy);border-color:var(--soy);color:var(--onsoy)}
+.pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.pic.tall{aspect-ratio:3/4;max-height:620px;object-position:center 40%}
+.photo{aspect-ratio:4/5;background:repeating-linear-gradient(100deg,var(--panel) 0 22px,var(--bg) 22px 44px);border:1px solid var(--line);display:flex;align-items:flex-end;padding:16px;font-size:14px;color:var(--mute)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:400 clamp(40px,6vw,68px)/1 var(--display);margin:0 0 12px;letter-spacing:.01em}
+.lead{max-width:62ch;color:var(--mute);margin:0 0 40px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);margin:0 0 8px}
+.facts div{padding:22px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font:400 56px/1 var(--display);color:var(--brand)}
+.facts span{font-size:14px;color:var(--mute)}
+.season{display:grid;grid-template-columns:120px 1fr;gap:8px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.season:first-of-type{border-top:0}
+.yr{font:400 64px/1 var(--display);color:var(--brand)}
+.season h3{margin:0 0 2px;font:600 20px/1.3 var(--body)}
+.season .game{margin:0 0 10px;color:var(--mute);font-size:15px}
+.season p{margin:0 0 8px;max-width:64ch}
+.tag{display:inline-block;background:var(--soy);color:var(--onsoy);font-size:13px;font-weight:600;padding:2px 10px;margin:0 8px 8px 0}
+.robot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.robot .pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.pic.tall{aspect-ratio:3/4;max-height:620px;object-position:center 40%}
+.photo{aspect-ratio:4/3}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);margin-top:24px}
+.spec div{padding:14px 18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:15px}
+.spec small{display:block;color:var(--mute);font-size:13px}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.partners div{border:1px solid var(--line);padding:28px 20px;font:400 28px/1.1 var(--display);letter-spacing:.03em;text-align:center}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){
+  .hero,.robot{grid-template-columns:1fr}
+  .season{grid-template-columns:1fr}
+  .pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.pic.tall{aspect-ratio:3/4;max-height:620px;object-position:center 40%}
+.photo{aspect-ratio:4/3}
+  .facts div{border-right:0;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <b>AGROBOT 9168</b>
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#temporadas">Temporadas</a></li>
+      <li><a href="index.html#robo">Robô</a></li>
+      <li><a href="scout.html">Scout</a></li>
+      <li><a href="index.html#first">FIRST</a></li>
+      <li><a href="index.html#apoio">Apoio</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="num" aria-hidden="true">9168</p>
+      <h1>Agrobot, de Rondonópolis para o mundo</h1>
+      <p>Equipe da FIRST Robotics Competition formada por estudantes do SENAI Rondonópolis, em Mato Grosso. Campeã do Brazil Regional em 2023, no ano de estreia.</p>
+      <div class="btns">
+        <a class="btn main" href="#sobre">Conheça a equipe</a>
+        <a class="btn" href="#temporadas">Ver temporadas</a>
+      </div>
+    </div>
+    <img class="pic" src="images/equipe.jpg" width="1280" height="960" alt="Integrantes da Agrobot com as malas no aeroporto, a caminho da competição">
+  </header>
+
+  <section id="sobre">
+    <h2>Sobre a equipe</h2>
+    <p class="lead">A Agrobot nasceu em 2023 no SENAI Rondonópolis. Todo ano, os alunos projetam, constroem e programam um robô para o desafio da FIRST, e aprendem engenharia, trabalho em equipe e liderança no caminho.</p>
+    <div class="facts">
+      <div><strong>2023</strong><span>Ano de estreia (rookie)</span></div>
+      <div><strong>4</strong><span>Temporadas competidas até 2026</span></div>
+      <div><strong>MT</strong><span>Rondonópolis, Mato Grosso, Brasil</span></div>
+    </div>
+    <p class="lead" style="margin-top:28px">Em 2023, a Assembleia Legislativa de Mato Grosso reconheceu a conquista da equipe e homenageou integrantes e mentor, e a Câmara Municipal de Rondonópolis foi palco de sessão em honra aos campeões.</p>
+  </section>
+
+  <section id="temporadas">
+    <h2>Temporadas</h2>
+    <p class="lead">Resultados das competições oficiais da FIRST, com dados de FIRST Events e The Blue Alliance.</p>
+
+    <article class="season">
+      <div class="yr">2026</div>
+      <div>
+        <h3>REBUILT</h3>
+        <p class="game">Competição em 14 e 15 de março de 2026</p>
+        <span class="tag">Playoffs</span>
+        <p>Oito partidas de classificação e vaga nos playoffs, na Aliança 5 ao lado das equipes 9460 e 9110.</p>
+      </div>
+    </article>
+
+    <article class="season">
+      <div class="yr">2025</div>
+      <div>
+        <h3>REEFSCAPE</h3>
+        <p class="game">Competição em 22 e 23 de março de 2025 · Apoio: SENAI MT, Rockwell Automation e SENAI Rondonópolis</p>
+        <span class="tag">Playoffs</span>
+        <p>Dez partidas de classificação e playoffs pela Aliança 6, com as equipes 7033 e 9110.</p>
+      </div>
+    </article>
+
+    <article class="season">
+      <div class="yr">2024</div>
+      <div>
+        <h3>CRESCENDO</h3>
+        <p class="game">Brazil Regional · 28 de fevereiro a 2 de março de 2024</p>
+        <span class="tag">Finalista</span>
+        <p>31º de 55 equipes na classificação (4 vitórias e 4 derrotas). Escolhida como segunda pick da Aliança 2, com as equipes 9460 e 9602, chegou até a final do regional (4 vitórias e 3 derrotas nos playoffs).</p>
+        <p>Em evento extraoficial, terminou em 8º de 23 (7 vitórias e 4 derrotas) e foi capitã da Aliança 6.</p>
+      </div>
+    </article>
+
+    <article class="season">
+      <div class="yr">2023</div>
+      <div>
+        <h3>CHARGED UP</h3>
+        <p class="game">Brazil Regional · 16 a 18 de março de 2023</p>
+        <span class="tag">Campeã do regional</span><span class="tag">Championship Qualifying Award</span>
+        <p>No primeiro ano, a Agrobot venceu o Brazil Regional na Aliança 1, com as equipes 1156 e 7563, derrotando a Aliança 4 na final por 2 a 1. O título garantiu a vaga no FIRST Championship, em Houston, onde a equipe competiu na Curie Division.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="robo">
+    <h2>Nosso robô</h2>
+    <div class="robot">
+      <img class="pic tall" src="images/robo.jpg" width="960" height="1280" alt="Robô da Agrobot sobre o carpete de testes, com rolos verdes no topo e placa roxa na frente" loading="lazy">
+      <div>
+        <p class="lead" style="margin-bottom:0">O robô da Agrobot em 2026, construído pelos estudantes do SENAI Rondonópolis.</p>
+        <div class="spec">
+          <div><small>Nome do robô</small>a definir</div>
+          <div><small>Chassi</small>a definir</div>
+          <div><small>Mecanismo principal</small>a definir</div>
+          <div><small>Autônomo</small>a definir</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first">
+    <h2>Mais que robôs</h2>
+    <p class="lead">A FIRST (For Inspiration and Recognition of Science and Technology) foi fundada em 1989 por Dean Kamen. É uma organização sem fins lucrativos que prepara jovens para o futuro com programas de robótica em equipe. Na FIRST Robotics Competition, estudantes do ensino médio têm poucas semanas para construir um robô e competir em alianças.</p>
+    <div class="links">
+      <a class="btn" href="https://www.firstinspires.org/programs/frc/" rel="noopener">Conheça a FIRST</a>
+      <a class="btn" href="https://www.thebluealliance.com/team/9168" rel="noopener">Equipe 9168 no The Blue Alliance</a>
+      <a class="btn" href="https://frc-events.firstinspires.org/2026/team/9168" rel="noopener">Resultados 2026</a>
+    </div>
+  </section>
+
+  <section id="apoio">
+    <h2>Quem apoia a Agrobot</h2>
+    <p class="lead">Patrocinadores e parceiros registrados nas temporadas da equipe.</p>
+    <div class="partners">
+      <div>SENAI Mato Grosso</div>
+      <div>SENAI Rondonópolis</div>
+      <div>SESI</div>
+      <div>Rockwell Automation</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Agrobot 9168 · Rondonópolis, MT</span>
+    <span class="links">
+      <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+      <a href="https://github.com/" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
