@@ -1,12 +1,9 @@
 # Agrobot Site
 
-Site estático pronto para GitHub Pages. Os arquivos principais são `index.html` e `scout.html`; imagens ficam em `images/`.
+Site estático com as páginas `index.html` e `scout.html`. As imagens ficam em `images/`.
 
-## Publicar no GitHub Pages
+## Publicação
 
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta para a branch `main`.
-2. Em **Settings → Pages**, escolha **GitHub Actions** como fonte de publicação.
-3. A cada envio para `main`, o site será publicado automaticamente.
+O site é publicado automaticamente no GitHub Pages a cada atualização enviada para a branch `main`.
 
-O endereço ficará no formato `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-
+Acesse: https://ronaldricoo.github.io/agrobot-site/
