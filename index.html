@@ -311,6 +311,8 @@ loader.load('nevasca.glb',(gltf)=>{
   const size=bounds.getSize(new THREE.Vector3());
   framingSize=Math.max(size.x,size.y,size.z,0.5);
   robotRoot.position.sub(center);
+  // Orienta o robô para deixar o lado das rodas voltado para baixo.
+  robotRoot.rotation.x=Math.PI;
   scene.add(robotRoot);
   scene.updateMatrixWorld(true);
 
@@ -335,7 +337,7 @@ loader.load('nevasca.glb',(gltf)=>{
     clawSlider.disabled=false;
   }
 
-  cameraStart=new THREE.Vector3(framingSize*1.8,-framingSize*1.2,framingSize*2.2);
+  cameraStart=new THREE.Vector3(framingSize*1.8,framingSize*1.2,framingSize*2.2);
   camera.position.copy(cameraStart);
   camera.near=Math.max(0.001,framingSize/1000);
   camera.far=framingSize*30;
@@ -360,7 +362,7 @@ elevatorSlider.addEventListener('input',()=>{
   const centimeters=Number(elevatorSlider.value);
   elevatorValue.value=String(centimeters)+' cm';
   if(elevator&&elevatorStart){
-    const trackDirection=new THREE.Vector3(0.7071,0.7071,0);
+    const trackDirection=new THREE.Vector3(0.7071,-0.7071,0);
     elevator.position.copy(elevatorStart).addScaledVector(trackDirection,centimeters/100);
   }
 });
