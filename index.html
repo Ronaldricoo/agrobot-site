@@ -186,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <aside class="robot-controls" aria-label="Controles dos mecanismos do Nevasca">
         <h3>Movimente os mecanismos</h3>
-        <p class="control-help">No CAD, o chassi fica parado enquanto o conjunto do elevador gira pela articulação na base. Use a barra para passar de recolhido a aberto e a outra para mover os braços da garra. Arraste em qualquer direção para girar o robô livremente, inclusive para ver a parte de baixo. Use o scroll para aproximar.</p>
+        <p class="control-help">O chassi fica parado. O conjunto do elevador e as chapas da coleta acompanham o giro pela articulação na base; a outra barra move os braços da garra. Arraste em qualquer direção para girar o robô livremente, inclusive para ver a parte de baixo. Use o scroll para aproximar.</p>
         <div class="robot-control">
           <label for="elevator-slider"><span>Ângulo do elevador</span><output id="elevator-value" for="elevator-slider">0°</output></label>
           <input id="elevator-slider" type="range" min="0" max="25" step="1" value="0" disabled>
@@ -289,6 +289,7 @@ orbit.target.set(0,0,0);
 let robotRoot=null;
 let elevator=null;
 let elevatorBaseRotation=null;
+let intakeAssembly=null;
 let clawParts=[];
 let clawBaseRotations=[];
 let cameraStart=null;
@@ -330,8 +331,14 @@ loader.load('nevasca.glb',(gltf)=>{
   elevator=namedParts.get('elevador:1')
     ||[...namedParts.entries()].find(([name])=>name.startsWith('elevador'))?.[1]
     ||null;
+  intakeAssembly=namedParts.get('intake:1')||null;
   if(elevator){
     elevatorBaseRotation=elevator.quaternion.clone();
+    if(intakeAssembly){
+      robotRoot.updateMatrixWorld(true);
+      elevator.attach(intakeAssembly);
+      robotRoot.updateMatrixWorld(true);
+    }
     elevatorSlider.disabled=false;
   }
 
@@ -353,7 +360,7 @@ loader.load('nevasca.glb',(gltf)=>{
 
   resetButton.disabled=false;
   status.textContent=elevator&&clawParts.length
-    ?'Modelo pronto. Use as barras para mover o elevador e a garra.'
+    ?'Modelo pronto. O elevador e a coleta acompanham a articulação.'
     :'Modelo carregado, mas faltam grupos nomeados para alguns controles.';
   if(!elevator) status.textContent+=' Elevador indisponível.';
   if(!clawParts.length) status.textContent+=' Garra indisponível.';
