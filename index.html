@@ -186,11 +186,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <aside class="robot-controls" aria-label="Controles dos mecanismos do Nevasca">
         <h3>Movimente os mecanismos</h3>
-        <p class="control-help">Mova o elevador pelo trilho e articule os dois braços da garra. Arraste o robô para girar e use o scroll para aproximar.</p>
+        <p class="control-help">Deslize o elevador pelo trilho inclinado e articule os braços da garra. Arraste o robô para girar e use o scroll para aproximar.</p>
         <div class="robot-control">
-          <label for="elevator-slider"><span>Altura do elevador</span><output id="elevator-value" for="elevator-slider">0 cm</output></label>
+          <label for="elevator-slider"><span>Deslocamento no trilho</span><output id="elevator-value" for="elevator-slider">0 cm</output></label>
           <input id="elevator-slider" type="range" min="0" max="45" step="1" value="0" disabled>
-          <div class="control-ends"><span>Baixo</span><span>Alto</span></div>
+          <div class="control-ends"><span>Recuado</span><span>Estendido</span></div>
         </div>
         <div class="robot-control">
           <label for="intake-slider"><span>Ângulo dos braços da garra</span><output id="intake-value" for="intake-slider">0°</output></label>
@@ -360,7 +360,10 @@ loader.load('nevasca.glb',(gltf)=>{
 elevatorSlider.addEventListener('input',()=>{
   const centimeters=Number(elevatorSlider.value);
   elevatorValue.value=String(centimeters)+' cm';
-  if(elevator&&elevatorStart) elevator.position.x=elevatorStart.x+centimeters/100;
+  if(elevator&&elevatorStart){
+    const trackDirection=new THREE.Vector3(0.7071,0.7071,0);
+    elevator.position.copy(elevatorStart).addScaledVector(trackDirection,centimeters/100);
+  }
 });
 
 clawSlider.addEventListener('input',()=>{
