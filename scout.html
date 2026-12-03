@@ -9,11 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f2f8;--ink:#1e1226;--mute:#6a5d75;--line:#dad0e2;--brand:#6b0082;--soy:#f0b429;--panel:#eae1f0;--onsoy:#1e1226;--red:#b3261e;--blue:#1f4fa3;
+  --bg:#fff8ff;--ink:#430B57;--mute:#6d4a76;--line:#d8b8e4;--brand:#8D31B0;--soy:#EEC5FD;--panel:#f5e5fb;--onsoy:#430B57;--red:#9f2d35;--blue:#34568f;
   --display:'League Gothic','Arial Narrow',Impact,sans-serif;--body:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;--red:#ff8a80;--blue:#8ab4ff;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#260b30;--ink:#EEC5FD;--mute:#cf9cdf;--line:#553062;--brand:#EEC5FD;--panel:#350f40;--red:#ff9b9b;--blue:#9dbfff;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#160a1d;--ink:#f3ecf7;--mute:#b3a5bf;--line:#3b2648;--brand:#d08ae6;--panel:#241231;--red:#ff8a80;--blue:#8ab4ff;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ button:disabled{opacity:.6;cursor:wait}
 .head h2{font:400 clamp(40px,6vw,64px)/1 var(--display);margin:0}
 .head p{margin:4px 0 0;color:var(--mute)}
 .head .sel{min-width:160px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);margin:28px 0}
+.guide{border:1px solid var(--line);background:var(--panel);padding:24px;margin:32px 0}.guide h2{font:400 clamp(30px,4vw,44px)/1 var(--display);margin:0 0 8px}.guide>p{color:var(--mute);margin:0}.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px}.guide-card{background:var(--bg);border:1px solid var(--line);padding:15px}.guide-card h3{font:600 16px/1.3 var(--body);margin:0;color:var(--brand)}.guide-card p{font-size:14px;color:var(--mute);margin:6px 0 0}.section-label{font:600 18px/1.3 var(--body);margin:26px 0 -14px}.event-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0 24px}.event-detail{padding:16px;border:1px solid var(--line);background:var(--panel)}.event-detail strong{display:block;color:var(--brand);font:400 27px/1.1 var(--display)}.event-detail span{display:block;font-weight:600;margin-top:4px}.event-detail p{font-size:14px;color:var(--mute);margin:6px 0 0}.event-source{font-size:13px;color:var(--brand);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);margin:28px 0}
 .cards div{padding:18px;border-right:1px solid var(--line)}
 .cards div:last-child{border-right:0}
 .cards strong{display:block;font:400 44px/1 var(--display);color:var(--brand)}
@@ -93,6 +93,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
   </div>
   <p class="hint">Gere a chave gratuita na página <a href="https://www.thebluealliance.com/account" rel="noopener">Account do TBA</a>, em Read API Keys. Ela fica salva só neste navegador.</p>
 
+  <section class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Como ler os dados</h2>
+    <p>Use o ranking para entender a fase de qualificação e as métricas como estimativas. Nenhum indicador sozinho explica toda a atuação do robô.</p>
+    <div class="guide-grid">
+      <article class="guide-card"><h3>Ranking e qualificatórias</h3><p>O ranking é a posição na tabela de qualificação daquele evento. O registro aparece como vitórias–derrotas–empates; 5–5–0 significa cinco vitórias, cinco derrotas e nenhum empate.</p></article>
+      <article class="guide-card"><h3>OPR · contribuição ofensiva</h3><p>Estimativa dos pontos que a equipe contribui para a pontuação da aliança. Não é a pontuação exata feita individualmente pelo robô.</p></article>
+      <article class="guide-card"><h3>DPR · pontos dos adversários</h3><p>Estimativa da pontuação das alianças adversárias nas partidas da equipe. Ajuda a observar defesa, mas também depende dos adversários e do contexto das partidas.</p></article>
+      <article class="guide-card"><h3>CCWM · contribuição líquida</h3><p>Diferença estimada entre OPR e DPR (OPR − DPR). É uma forma de comparar impacto líquido; não substitui a análise das partidas.</p></article>
+      <article class="guide-card"><h3>Aliança e playoffs</h3><p>“1ª escolha” significa que a equipe foi escolhida primeiro pelo capitão da aliança. O registro dos playoffs é separado do registro das qualificatórias.</p></article>
+    </div>
+  </section>
   <div id="out" aria-live="polite"></div>
   <footer>Dados: <a href="https://www.thebluealliance.com" rel="noopener">The Blue Alliance</a> · API v3</footer>
 </div>
@@ -109,7 +120,7 @@ $('key').value=KEY;
 const ERR={
   key:'Chave de API ausente ou inválida. Cole uma chave de leitura do TBA e tente de novo.',
   404:'Equipe ou temporada não encontrada no The Blue Alliance.',
-  net:'Não foi possível acessar o The Blue Alliance. Se esta página estiver aberta dentro do claude.ai, o navegador bloqueia a consulta: hospede o arquivo no seu próprio site (GitHub Pages, Netlify) ou abra-o do seu computador.'
+  net:'Não foi possível acessar o The Blue Alliance. Confira sua conexão e tente novamente em instantes.'
 };
 function show(html,err){$('out').innerHTML='<div class="msg'+(err?' err':'')+'">'+html+'</div>'}
 
@@ -153,6 +164,10 @@ $('year').onchange=async()=>{if(!TEAM)return;try{await loadYear()}catch(e){fail(
 
 const lvl=m=>m.comp_level==='qm'?'Q'+m.match_number:m.comp_level==='f'?'F'+m.match_number:m.comp_level.toUpperCase()+m.set_number+'-'+m.match_number;
 const sortM=(a,b)=>(ORDER[a.comp_level]-ORDER[b.comp_level])||(a.set_number-b.set_number)||(a.match_number-b.match_number);
+const recordLabel=r=>r?[(r.wins??0),(r.losses??0),(r.ties??0)].join('-'):'—';
+const datePt=s=>{if(!s)return'';const d=new Date(s+'T12:00:00');return Number.isNaN(d.valueOf())?s:new Intl.DateTimeFormat('pt-BR').format(d)};
+const detailCard=(title,value,description)=>'<article class="event-detail"><strong>'+esc(value)+'</strong><span>'+esc(title)+'</span><p>'+esc(description)+'</p></article>;
+const pickDescription=pick=>pick===0?'A equipe foi capitã da aliança.':pick===1?'Primeira equipe escolhida pelo capitão da aliança.':pick===2?'Segunda equipe escolhida pelo capitão da aliança.':pick===-1?'Equipe convocada como substituta durante os playoffs.':'Participou da aliança.';
 
 async function loadYear(){
   const {t,info,years}=TEAM,y=$('year').value,tk='frc'+t;
@@ -177,7 +192,7 @@ async function loadYear(){
   const N=played.length||1;
 
   let h='<div class="head"><div><h2>'+esc(t+' '+(info.nickname||''))+'</h2><p>'+esc([info.city,info.state_prov,info.country].filter(Boolean).join(', '))+' · Estreia em '+esc(info.rookie_year||'?')+' · '+years.length+' temporadas</p></div><div class="sel"><label for="year2">Temporada</label><select id="year2" aria-label="Trocar temporada">'+years.map(x=>'<option'+(x==y?' selected':'')+'>'+x+'</option>').join('')+'</select></div></div>';
-  h+='<div class="cards"><div><strong>'+played.length+'</strong><span>Partidas jogadas</span></div><div><strong>'+W+'-'+L+'-'+T+'</strong><span>Vitórias, derrotas, empates</span></div><div><strong>'+Math.round(W/N*100)+'%</strong><span>Aproveitamento</span></div><div><strong>'+(ss/N).toFixed(1)+'</strong><span>Pontos médios da aliança</span></div><div><strong>'+((ss-ps)/N).toFixed(1)+'</strong><span>Margem média</span></div></div>';
+  h+='<h3 class="section-label">Resumo da temporada '+esc(y)+'</h3><div class="cards"><div><strong>'+played.length+'</strong><span>Partidas jogadas</span></div><div><strong>'+W+'-'+L+'-'+T+'</strong><span>Vitórias, derrotas, empates</span></div><div><strong>'+Math.round(W/N*100)+'%</strong><span>Aproveitamento</span></div><div><strong>'+(ss/N).toFixed(1)+'</strong><span>Pontos médios da aliança</span></div><div><strong>'+((ss-ps)/N).toFixed(1)+'</strong><span>Margem média</span></div></div>';
   if(!events.length)h+='<div class="msg">Nenhum evento registrado para esta equipe em '+esc(y)+'.</div>';
 
   events.forEach((e,i)=>{
@@ -185,15 +200,34 @@ async function loadYear(){
     const op=oprs[i]&&oprs[i].oprs&&oprs[i].oprs[tk],dp=oprs[i]&&oprs[i].dprs&&oprs[i].dprs[tk],cc=oprs[i]&&oprs[i].ccwms&&oprs[i].ccwms[tk];
     const aw=awards.filter(a=>a.event_key===e.key);
     const em=matches.filter(m=>m.event_key===e.key).sort(sortM);
-    h+='<section class="event"><h3>'+esc(e.name)+'</h3><p class="meta">'+esc(e.start_date||'')+' a '+esc(e.end_date||'')+' · '+esc([e.city,e.country].filter(Boolean).join(', '))+' · '+esc(e.event_type_string||'')+'</p>';
+    h+='<section class="event"><h3>'+esc(e.name)+'</h3><p class="meta">'+esc(datePt(e.start_date))+' a '+esc(datePt(e.end_date))+' · '+esc([e.city,e.country].filter(Boolean).join(', '))+' · '+esc(e.event_type_string||'')+'</p><a class="event-source" href="https://www.thebluealliance.com/event/'+encodeURIComponent(e.key)+'" target="_blank" rel="noopener">Ver página completa do evento no TBA ↗</a>';
     h+='<div class="stats">';
-    if(rk)h+='<span class="chip soy">Rank '+esc(rk.rank)+' de '+esc(q.num_teams)+'</span><span class="chip">Quals '+esc(rk.record.wins+'-'+rk.record.losses+'-'+rk.record.ties)+'</span>';
-    if(op!=null)h+='<span class="chip">OPR '+op.toFixed(1)+'</span>';
-    if(dp!=null)h+='<span class="chip">DPR '+dp.toFixed(1)+'</span>';
-    if(cc!=null)h+='<span class="chip">CCWM '+cc.toFixed(1)+'</span>';
+    if(rk)h+='<span class="chip soy">Ranking '+esc(rk.rank)+'º de '+esc(q.num_teams)+'</span><span class="chip">Qualificatórias '+esc(recordLabel(rk.record))+'</span>';
+    if(op!=null)h+='<span class="chip" title="Estimativa de contribuição ofensiva da equipe para a aliança">OPR '+op.toFixed(1)+'</span>';
+    if(dp!=null)h+='<span class="chip" title="Estimativa dos pontos das alianças adversárias nas partidas da equipe">DPR '+dp.toFixed(1)+'</span>';
+    if(cc!=null)h+='<span class="chip" title="Diferença estimada entre OPR e DPR">CCWM '+cc.toFixed(1)+'</span>';
     aw.forEach(a=>{h+='<span class="chip soy">'+esc(a.name)+'</span>'});
     h+='</div>';
-    if(st&&st.overall_status_str)h+='<p class="meta">'+esc(st.overall_status_str.replace(/<[^>]+>/g,''))+'</p>';
+    const details=[];
+    if(rk){
+      const rec=rk.record||{};
+      details.push(detailCard('Qualificação',rk.rank+'º de '+q.num_teams,'Posição na tabela do evento. Campanha: '+recordLabel(rec)+' ('+(rec.wins||0)+' vitórias, '+(rec.losses||0)+' derrotas e '+(rec.ties||0)+' empates).'));
+    }
+    if(st&&st.alliance){
+      const a=st.alliance;
+      details.push(detailCard('Seleção de aliança',a.name||('Aliança '+a.number),pickDescription(a.pick)));
+    }
+    if(st&&st.playoff){
+      const p=st.playoff,raw=String(p.status||'').toLowerCase();
+      const playoffState=raw==='eliminated'?'Eliminada':raw==='won'?'Campeã':raw==='playing'?'Em disputa':raw==='not_started'?'Não iniciados':(p.level||'Playoffs');
+      const parts=[];
+      if(p.record)parts.push('Campanha: '+recordLabel(p.record)+' (vitórias–derrotas–empates).');
+      if(p.double_elim_round)parts.push('Chave de dupla eliminação · rodada '+p.double_elim_round+'.');
+      if(p.level&&!p.double_elim_round)parts.push('Fase alcançada: '+String(p.level).toUpperCase()+'.');
+      details.push(detailCard('Playoffs',playoffState,parts.join(' ')||'Situação registrada pelo The Blue Alliance.'));
+    }
+    if(details.length)h+='<div class="event-details">'+details.join('')+'</div>';
+    else if(st&&st.overall_status_str)h+='<p class="meta">Resumo do evento: '+esc(st.overall_status_str.replace(/<[^>]+>/g,''))+'</p>';
     if(em.length){
       h+='<div class="scroll"><table><thead><tr><th>Partida</th><th>Vermelha</th><th>Azul</th><th>Placar</th><th>Resultado</th></tr></thead><tbody>';
       em.forEach(m=>{
@@ -211,7 +245,7 @@ async function loadYear(){
           svg+='<rect x="'+x+'" y="'+(H-h1)+'" width="10" height="'+h1+'" fill="var(--brand)"><title>'+esc(lvl(m)+': '+r.s+' × '+r.p)+'</title></rect><rect x="'+(x+11)+'" y="'+(H-h2)+'" width="10" height="'+h2+'" fill="var(--mute)" opacity=".55"><title>'+esc(lvl(m)+': '+r.s+' × '+r.p)+'</title></rect><text x="'+(x+10)+'" y="'+(H+14)+'" text-anchor="middle">'+esc(lvl(m))+'</text>';
         });
         svg+='<text x="0" y="12">'+mx+'</text></svg>';
-        h+='<p class="legend">Verde: aliança da equipe · Cinza: adversária</p><div class="scroll">'+svg+'</div>';
+        h+='<p class="legend">Roxo: aliança da equipe · Cinza: adversária</p><div class="scroll">'+svg+'</div>';
       }
     }
     h+='</section>';
